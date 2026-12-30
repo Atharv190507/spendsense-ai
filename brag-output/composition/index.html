@@ -1,0 +1,161 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"color-dark","type":"color","label":"Dark Surface","default":"#07131a"},
+    {"id":"color-light","type":"color","label":"Light Surface","default":"#f8fafc"},
+    {"id":"color-ink","type":"color","label":"Ink","default":"#0f172a"},
+    {"id":"color-accent","type":"color","label":"Primary Accent","default":"#0e7490"},
+    {"id":"font-display","type":"string","label":"Display Font","default":"Inter"}
+  ]'
+>
+  <head>
+    <meta charset="utf-8" />
+    <title>SpendSense AI — Launch Brag</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #07131a;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-dark, #07131a);
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="22"
+      data-width="1920"
+      data-height="1080"
+      data-fps="30"
+    >
+      <!-- Scene 1: Hook (0.00 - 3.60s) -->
+      <div
+        id="hook"
+        class="scene-host"
+        data-composition-id="hook"
+        data-composition-src="compositions/hook.html"
+        data-start="0"
+        data-duration="3.6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 2: Quick Add NL Draft (3.60 - 8.74s) -->
+      <div
+        id="quickadd"
+        class="scene-host"
+        data-composition-id="quickadd"
+        data-composition-src="compositions/quickadd.html"
+        data-start="3.6"
+        data-duration="5.14"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 3: Dashboard & Budget Alert (beat-locked: 8.74s) -->
+      <div
+        id="dashboard"
+        class="scene-host"
+        data-composition-id="dashboard"
+        data-composition-src="compositions/dashboard.html"
+        data-start="8.74"
+        data-duration="4.37"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 4: Chat with Your Money (beat-locked: 13.11s) -->
+      <div
+        id="chat"
+        class="scene-host"
+        data-composition-id="chat"
+        data-composition-src="compositions/chat.html"
+        data-start="13.11"
+        data-duration="4.36"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Scene 5: Outro Brand Lockup (beat-locked: 17.47s) -->
+      <div
+        id="outro"
+        class="scene-host"
+        data-composition-id="outro"
+        data-composition-src="compositions/outro.html"
+        data-start="17.47"
+        data-duration="4.53"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <!-- Background Music Bed (vol-12, 109.96 BPM) -->
+      <audio
+        id="bg-music"
+        data-start="0"
+        data-duration="22"
+        data-track-index="10"
+        data-volume="0.28"
+        data-fade-in="0.8"
+        data-fade-out="1.8"
+        src="assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3"
+      ></audio>
+
+      <!-- Subtle Motion-Matched SFX (lane 11, non-overlapping) -->
+      <audio id="sfx-hook-in" data-start="0.15" data-duration="0.13" data-track-index="11" data-volume="0.35" src="assets/sfx/interface/bong_001.ogg"></audio>
+      <audio id="sfx-s2-cut" data-start="3.55" data-duration="0.19" data-track-index="11" data-volume="0.4" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+      <audio id="sfx-key-1" data-start="3.95" data-duration="0.12" data-track-index="11" data-volume="0.28" src="assets/sfx/keyboard/keypress-001.wav"></audio>
+      <audio id="sfx-key-2" data-start="4.22" data-duration="0.12" data-track-index="11" data-volume="0.26" src="assets/sfx/keyboard/keypress-004.wav"></audio>
+      <audio id="sfx-key-3" data-start="4.52" data-duration="0.12" data-track-index="11" data-volume="0.28" src="assets/sfx/keyboard/keypress-007.wav"></audio>
+      <audio id="sfx-key-4" data-start="4.85" data-duration="0.12" data-track-index="11" data-volume="0.25" src="assets/sfx/keyboard/keypress-011.wav"></audio>
+      <audio id="sfx-key-5" data-start="5.12" data-duration="0.12" data-track-index="11" data-volume="0.27" src="assets/sfx/keyboard/keypress-015.wav"></audio>
+      <audio id="sfx-parse-click" data-start="5.42" data-duration="0.01" data-track-index="11" data-volume="0.5" src="assets/sfx/interface/click_003.ogg"></audio>
+      <audio id="sfx-draft-drop" data-start="5.68" data-duration="0.11" data-track-index="11" data-volume="0.42" src="assets/sfx/interface/drop_001.ogg"></audio>
+      <audio id="sfx-save-click" data-start="7.88" data-duration="0.01" data-track-index="11" data-volume="0.55" src="assets/sfx/interface/click_003.ogg"></audio>
+      <!-- beat-locked: 8.74s -->
+      <audio id="sfx-s3-land" data-start="8.70" data-duration="0.19" data-track-index="11" data-volume="0.48" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+      <!-- beat-grid KPI card accents -->
+      <audio id="sfx-kpi-2" data-start="9.29" data-duration="0.11" data-track-index="11" data-volume="0.32" src="assets/sfx/interface/drop_001.ogg"></audio>
+      <audio id="sfx-kpi-3" data-start="9.83" data-duration="0.11" data-track-index="11" data-volume="0.32" src="assets/sfx/interface/drop_001.ogg"></audio>
+      <!-- beat-locked: 13.11s -->
+      <audio id="sfx-s4-land" data-start="13.06" data-duration="0.19" data-track-index="11" data-volume="0.45" src="assets/sfx/impact/impactSoft_medium_001.ogg"></audio>
+      <audio id="sfx-tool-chip" data-start="15.20" data-duration="0.11" data-track-index="11" data-volume="0.38" src="assets/sfx/interface/drop_001.ogg"></audio>
+      <!-- beat-locked: 17.47s outro bell payoff -->
+      <audio id="sfx-outro-bell" data-start="17.45" data-duration="1.5" data-track-index="11" data-volume="0.48" src="assets/sfx/impact/impactBell_heavy_000.ogg"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

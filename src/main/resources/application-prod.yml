@@ -1,0 +1,10 @@
+# Production profile — secrets strictly via environment variables; secure cookies enabled
+spendsense:
+  jwt:
+    secure-cookie: true
+
+logging:
+  level:
+    root: WARN
+    com.spendsense: INFO
+    org.springframework.ai: WARN

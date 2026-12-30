@@ -1,0 +1,290 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      background: #f8fafc;
+      font-family: "Inter", sans-serif;
+      color: #0f172a;
+      overflow: hidden;
+    }
+    .qa-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 88px 200px;
+    }
+    .qa-header {
+      width: 1180px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .qa-title {
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+    }
+    .qa-caption {
+      font-size: 24px;
+      color: #475569;
+      font-weight: 500;
+    }
+    .qa-input-card {
+      width: 1180px;
+      background: #ffffff;
+      border: 2px solid #a5f3fc;
+      border-radius: 26px;
+      padding: 34px 38px;
+      box-shadow: 0 12px 32px -12px rgba(14, 116, 144, 0.14);
+      margin-bottom: 28px;
+    }
+    .qa-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #0e7490;
+      margin-bottom: 18px;
+    }
+    .qa-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .qa-textbox {
+      flex: 1;
+      height: 76px;
+      border-radius: 16px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      padding: 0 26px;
+      font-size: 30px;
+      font-weight: 500;
+      color: #0f172a;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .qa-typed-mask {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .qa-btn-parse {
+      height: 76px;
+      padding: 0 38px;
+      border-radius: 16px;
+      background: #0e7490;
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-draft-card {
+      width: 1180px;
+      background: #ffffff;
+      border: 2px solid #22d3ee;
+      border-radius: 26px;
+      padding: 36px 40px;
+      box-shadow: 0 20px 44px -16px rgba(14, 116, 144, 0.22);
+    }
+    .qa-draft-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 26px;
+    }
+    .qa-draft-tag {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0e7490;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .qa-draft-meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 19px;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .qa-field-lbl {
+      font-size: 18px;
+      color: #475569;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .qa-field-amt {
+      font-size: 40px;
+      font-weight: 800;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+    }
+    .qa-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #fff7ed;
+      border: 1.5px solid #fdba74;
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .qa-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #ea580c;
+    }
+    .qa-field-val {
+      font-size: 28px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .qa-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
+      padding-top: 8px;
+    }
+    .qa-btn-edit {
+      height: 62px;
+      padding: 0 30px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 22px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+    }
+    .qa-btn-save {
+      height: 62px;
+      padding: 0 34px;
+      border-radius: 14px;
+      background: #0e7490;
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .qa-cursor {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      z-index: 20;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="quickadd" data-width="1920" data-height="1080">
+    <div class="qa-stage">
+      <div id="qa-header" class="clip qa-header" data-start="0" data-duration="5.14">
+        <div class="qa-title">Quick Add</div>
+        <div class="qa-caption">Natural language draft · never auto-saved</div>
+      </div>
+
+      <div id="qa-input-card" class="clip qa-input-card" data-start="0" data-duration="5.14">
+        <div class="qa-label">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0e7490" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4 10.7l6.1-1.9Z"/>
+          </svg>
+          Describe it — you confirm before anything saves
+        </div>
+        <div class="qa-row">
+          <div class="qa-textbox">
+            <span id="qa-typed" class="qa-typed-mask">₹850 dinner with Rahul yesterday</span>
+          </div>
+          <div id="qa-parse-btn" class="qa-btn-parse">Parse</div>
+        </div>
+      </div>
+
+      <div id="qa-draft-card" class="clip qa-draft-card" data-start="2.0" data-duration="3.14">
+        <div class="qa-draft-top">
+          <div class="qa-draft-tag">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0e7490" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4 10.7l6.1-1.9Z"/>
+            </svg>
+            AI Draft — review before saving
+          </div>
+          <div class="qa-draft-meta">parse-expense-v1 · gpt-4o-mini</div>
+        </div>
+
+        <div class="qa-grid">
+          <div>
+            <div class="qa-field-lbl">Amount</div>
+            <div class="qa-field-amt">₹850.00</div>
+          </div>
+          <div>
+            <div class="qa-field-lbl">Category</div>
+            <div class="qa-chip"><span class="qa-dot"></span>Food</div>
+          </div>
+          <div>
+            <div class="qa-field-lbl">Date</div>
+            <div class="qa-field-val">22 Jan 2026</div>
+          </div>
+          <div>
+            <div class="qa-field-lbl">Note</div>
+            <div class="qa-field-val">dinner with Rahul</div>
+          </div>
+        </div>
+
+        <div class="qa-actions">
+          <div class="qa-btn-edit">Edit</div>
+          <div id="qa-save-btn" class="qa-btn-save">Save expense</div>
+        </div>
+      </div>
+
+      <!-- Simulated pointer cursor -->
+      <svg id="qa-cursor" class="qa-cursor" style="left:1340px; top:430px;" viewBox="0 0 24 24" fill="#0f172a" stroke="#ffffff" stroke-width="1.5" aria-hidden="true">
+        <path d="M4 3l7.2 18 2.4-6.8L20.4 11.8 4 3z"/>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#qa-header", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 0);
+    tl.fromTo("#qa-input-card", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.42, ease: "power4.out" }, 0.08);
+    // Smooth typing reveal from 0.28s to 1.68s (aligned with keypress WAV ticks)
+    tl.fromTo("#qa-typed", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.4, ease: "steps(30)" }, 0.28);
+    // Cursor moves to Parse and clicks at 1.82s (5.42s absolute)
+    tl.fromTo("#qa-cursor", { opacity: 0, x: 40, y: 90 }, { opacity: 1, x: 25, y: -32, duration: 0.4, ease: "power2.out" }, 1.42);
+    tl.to("#qa-parse-btn", { scale: 0.94, duration: 0.08, ease: "power2.in" }, 1.82);
+    tl.to("#qa-parse-btn", { scale: 1, duration: 0.14, ease: "power3.out" }, 1.9);
+    // DraftPreview card arrives at 2.02s
+    tl.fromTo("#qa-draft-card", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.48, ease: "expo.out" }, 2.02);
+    // Cursor glides down to Save expense and clicks at 4.28s (7.88s absolute)
+    tl.to("#qa-cursor", { x: 20, y: 350, duration: 0.55, ease: "power2.inOut" }, 3.6);
+    tl.to("#qa-save-btn", { scale: 0.95, duration: 0.08, ease: "power2.in" }, 4.28);
+    tl.to("#qa-save-btn", { scale: 1, backgroundColor: "#15803d", duration: 0.18, ease: "power3.out" }, 4.36);
+    tl.set("#qa-save-btn", { textContent: "Saved ✓" }, 4.38);
+    tl.to(["#qa-header", "#qa-input-card", "#qa-draft-card", "#qa-cursor"], { opacity: 0, y: -16, duration: 0.28, ease: "power3.in" }, 4.82);
+    window.__timelines["quickadd"] = tl;
+  </script>
+</template>

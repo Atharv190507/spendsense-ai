@@ -1,0 +1,119 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      background: #07131a;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+    }
+    .hook-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(14, 116, 144, 0.36) 0%, transparent 46%),
+        radial-gradient(circle at 82% 76%, rgba(6, 182, 212, 0.24) 0%, transparent 44%),
+        #07131a;
+    }
+    .hook-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 96px 96px;
+    }
+    .hook-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 180px;
+      text-align: center;
+    }
+    .hook-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 24px 12px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(165, 243, 252, 0.28);
+      margin-bottom: 44px;
+    }
+    .hook-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: #0e7490;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hook-brand-name {
+      color: #f8fafc;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .hook-line {
+      font-size: 96px;
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+    }
+    .hook-line-accent {
+      color: #67e8f9;
+      margin-top: 8px;
+    }
+    .hook-sub {
+      margin-top: 40px;
+      font-size: 28px;
+      font-weight: 500;
+      color: #cbd5e1;
+      letter-spacing: 0.01em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hook-bg" class="hook-bg"></div>
+    <div id="hook-grid" class="hook-grid"></div>
+    <div class="hook-center">
+      <div id="hook-brand" class="clip hook-brand" data-start="0" data-duration="3.6">
+        <div class="hook-logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/>
+          </svg>
+        </div>
+        <span class="hook-brand-name">SpendSense AI</span>
+      </div>
+
+      <h1 id="hook-l1" class="clip hook-line" data-start="0" data-duration="3.6">
+        Java computes every rupee.
+      </h1>
+      <div id="hook-l2" class="clip hook-line hook-line-accent" data-start="0.45" data-duration="3.15">
+        AI only explains it.
+      </div>
+
+      <p id="hook-sub" class="clip hook-sub" data-start="0.8" data-duration="2.8">
+        Spring Boot 4.2.1 · Spring AI 2.1.1 · PostgreSQL 16
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hook-brand", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.25 }, 0);
+    tl.fromTo("#hook-l1", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.25 }, 0);
+    tl.fromTo("#hook-l2", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.48, ease: "expo.out" }, 0.45);
+    tl.fromTo("#hook-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" }, 0.8);
+    tl.to("#hook-bg", { scale: 1.05, duration: 3.4, ease: "none" }, 0);
+    tl.to(["#hook-brand", "#hook-l1", "#hook-l2", "#hook-sub"], { opacity: 0, y: -18, duration: 0.32, ease: "power3.in" }, 3.22);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

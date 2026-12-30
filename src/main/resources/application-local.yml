@@ -1,0 +1,10 @@
+# Local development profile (OpenAI if OPENAI_API_KEY set, else combine with local-ai for Ollama)
+spendsense:
+  jwt:
+    secret: ${JWT_SECRET:c3BlbmRzZW5zZS1sb2NhbC1kZXYtanN3LXNlY3JldC1rZXktMzItYnl0ZXMtbG9uZyE=}
+    secure-cookie: false
+
+logging:
+  level:
+    com.spendsense: INFO
+    org.springframework.ai: INFO

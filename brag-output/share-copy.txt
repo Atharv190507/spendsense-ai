@@ -1,0 +1,1 @@
+Introducing SpendSense AI: Java computes every rupee. AI only explains it. Natural-language expense drafts, deduplicated 80%/100% budget alerts, and data-grounded finance chat — built with Spring Boot 4.2.1, Spring AI 2.1.1, and React 19.

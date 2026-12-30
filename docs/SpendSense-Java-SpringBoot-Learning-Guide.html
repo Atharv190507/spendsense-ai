@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SpendSense AI — Java &amp; Spring Boot Learning Guide</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: #0f172a;
+      line-height: 1.55;
+      font-size: 10.2pt;
+      margin: 0;
+      padding: 0;
+    }
+    .cover {
+      background: linear-gradient(135deg, #07131a 0%, #0b2c38 58%, #0e7490 100%);
+      color: #ffffff;
+      padding: 48px 42px;
+      border-radius: 14px;
+      margin-bottom: 26px;
+      page-break-after: always;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 9pt;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 22px;
+    }
+    .cover h1 {
+      font-size: 32pt;
+      line-height: 1.12;
+      margin: 0 0 14px 0;
+      letter-spacing: -0.6px;
+    }
+    .cover p.subtitle {
+      font-size: 13pt;
+      color: #cbd5e1;
+      max-width: 540px;
+      margin: 0 0 32px 0;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 34px;
+    }
+    .meta-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .meta-label {
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
+    }
+    .meta-val {
+      font-size: 11pt;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+    h2 {
+      color: #0e7490;
+      font-size: 15.5pt;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+      margin: 24px 0 12px 0;
+      page-break-after: avoid;
+    }
+    h3 {
+      color: #0f172a;
+      font-size: 11.5pt;
+      margin: 15px 0 6px 0;
+      page-break-after: avoid;
+    }
+    p { margin: 6px 0 10px 0; }
+    ul { margin: 6px 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px 0;
+      font-size: 9pt;
+    }
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      text-align: left;
+      padding: 8px 10px;
+      font-weight: 600;
+    }
+    td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 7px 10px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .callout {
+      background: #ecfeff;
+      border-left: 4px solid #0e7490;
+      padding: 12px 15px;
+      border-radius: 6px;
+      margin: 14px 0;
+      page-break-inside: avoid;
+    }
+    .callout-warn {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 12px 15px;
+      border-radius: 6px;
+      margin: 14px 0;
+      page-break-inside: avoid;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+      font-size: 8.2pt;
+      line-height: 1.45;
+      overflow-x: hidden;
+      white-space: pre-wrap;
+      page-break-inside: avoid;
+      margin: 8px 0 14px 0;
+    }
+    code {
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 8.8pt;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+    pre code { background: none; color: inherit; padding: 0; }
+    .qa {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+    .qa strong.q { color: #0e7490; display: block; margin-bottom: 4px; }
+    .page-break { page-break-before: always; }
+    .footer-note {
+      margin-top: 26px;
+      font-size: 8.2pt;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px 0;
+    }
+    .stat-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .stat-num { font-size: 16pt; font-weight: 800; color: #0e7490; }
+    .stat-lbl { font-size: 7.5pt; color: #475569; text-transform: uppercase; letter-spacing: 0.4px; }
+  </style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <section class="cover">
+    <div class="badge">JAVA 21 · SPRING BOOT 4.2.1 · SPRING AI 2.1.1 · LEARNING GUIDE</div>
+    <h1>SpendSense AI<br/>Engineering &amp; Learning Guide</h1>
+    <p class="subtitle">
+      A practical deep dive into the real-world problems SpendSense AI solves versus existing
+      spend trackers — and every Java, Spring Boot 4, Spring Security 7, and Spring AI 2.1
+      pattern learned while building it.
+    </p>
+
+    <div style="margin-top:34px; padding:18px 20px; border-radius:10px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18);">
+      <div style="font-size:8pt; text-transform:uppercase; letter-spacing:1px; color:#67e8f9; font-weight:700;">Core Design Rule</div>
+      <div style="font-size:14pt; font-weight:700; margin-top:4px;">Java computes every rupee. The LLM only explains it.</div>
+      <div style="font-size:9.5pt; color:#cbd5e1; margin-top:4px;">
+        Finance is the worst place for hallucination. Separating deterministic SQL/Java math from LLM narration turns an unreliable demo into trustworthy software.
+      </div>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-card">
+        <div class="meta-label">Backend Stack</div>
+        <div class="meta-val">Spring Boot 4.2.1</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">AI Framework</div>
+        <div class="meta-val">Spring AI 2.1.1</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Security</div>
+        <div class="meta-val">Spring Security 7.2.1</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Database</div>
+        <div class="meta-val">PostgreSQL 16 + Flyway</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Frontend</div>
+        <div class="meta-val">React 19 + React Bits</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Verification</div>
+        <div class="meta-val">33/33 Java · 7/7 UI</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1 -->
+  <h2>1. Main Problems Solved vs. Existing Spend Trackers</h2>
+  <p>
+    Traditional expense apps (Money Manager, Mint/YNAB, spreadsheets) are accurate but silent —
+    they show totals and pie charts without explaining <em>why</em> spending changed. On the other
+    hand, generic LLM finance wrappers ("upload your CSV to ChatGPT") sound smart but invent
+    numbers, leak private notes, and break when APIs go down.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%;">Real-World Problem</th>
+        <th style="width:36%;">How Existing Trackers Fail</th>
+        <th style="width:40%;">How SpendSense AI Solves It</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Hallucinated Math</strong></td>
+        <td>LLMs guess sums, deltas, and percentages ("you saved ₹4,000") directly from text.</td>
+        <td><code>AnalyticsService</code> computes every figure in SQL + <code>BigDecimal</code> (<code>HALF_UP</code>). LLMs only narrate pre-computed blocks or call PostgreSQL tools.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Raw PII Sent to LLMs</strong></td>
+        <td>Raw rows and sensitive notes ("doctor visit", "loan to Amit") get pasted into prompts.</td>
+        <td><code>InsightService.formatAggregatesOnly()</code> sends strictly category totals, shares, deltas, and budget statuses — zero raw notes leave the DB.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Cross-User Tool Leaks &amp; Prompt Injection</strong></td>
+        <td>Passing <code>userId</code> as an LLM tool parameter lets injected text query another user; thread-locals break under SSE async hops.</td>
+        <td><code>FinanceTools</code> captures <code>userId</code> on the HTTP thread, exposes <strong>zero</strong> <code>userId</code> tool parameters, and wraps inputs in <code>&lt;USER_INPUT&gt;</code>/<code>&lt;DATA&gt;</code> delimiters.</td>
+      </tr>
+      <tr>
+        <td><strong>4. Auto-Save Corruption</strong></td>
+        <td>SMS/NL parsers silently insert wrong amounts or future dates straight into the ledger.</td>
+        <td><code>ParseExpenseService</code> returns a validated <code>ExpenseDraft</code> (or HTTP <code>422</code>) and <strong>never saves</strong> until the user clicks Confirm in <code>DraftPreview</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>5. Fragility When AI Fails</strong></td>
+        <td>Outages, timeouts, or rate limits render the entire tracker unusable.</td>
+        <td><code>RuleBasedCategorizer</code> (96.9% accuracy), <code>TemplateInsightFallback</code>, cache protection on failed regenerate, and free local Ollama (<code>local-ai</code> profile).</td>
+      </tr>
+      <tr>
+        <td><strong>6. Alert Spam &amp; Sparse-History Bugs</strong></td>
+        <td>Repeated budget alerts on every coffee; divide-by-zero when computing 3-month averages on new categories.</td>
+        <td><code>UNIQUE (budget_id, threshold)</code> ensures exactly one <code>WARN_80</code> &amp; <code>EXCEEDED_100</code> alert. Anomaly rule guards <code>threeMonthAverage &gt; 0</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>7. Poor India Ergonomics</strong></td>
+        <td>US-style commas ($124,500), UTC midnight date drift, zero Indian merchant awareness.</td>
+        <td><code>INR (₹)</code>, <code>en-IN</code> grouping (<code>₹1,24,500</code>), <code>Asia/Kolkata</code> rollover, <code>2k</code>/<code>1.5k</code> parsing, and Swiggy/Zomato/IRCTC/FASTag/JioFiber rules.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="stat-row">
+    <div class="stat-box"><div class="stat-num">81</div><div class="stat-lbl">Java Source Files</div></div>
+    <div class="stat-box"><div class="stat-num">33/33</div><div class="stat-lbl">Backend Tests Passed</div></div>
+    <div class="stat-box"><div class="stat-num">100%</div><div class="stat-lbl">Stub Parse Eval (32)</div></div>
+    <div class="stat-box"><div class="stat-num">96.9%</div><div class="stat-lbl">Rules Fallback (32)</div></div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <h2>2. What You Learned in Java 21 &amp; Spring Boot 4.2.1</h2>
+
+  <h3>2.1 Spring Boot 4 Modular Starters &amp; Spring Framework 7 Changes</h3>
+  <p>
+    Building on the latest <strong>Spring Boot 4.2.1</strong> (with Spring Framework <strong>7.1.1</strong>,
+    Spring Security <strong>7.2.1</strong>, Jackson <strong>3.1.9</strong>, and JUnit <strong>6.1.3</strong>)
+    surfaces real differences compared to older Spring Boot 3 tutorials:
+  </p>
+  <ul>
+    <li><strong>Modular starters:</strong> Use <code>spring-boot-starter-webmvc</code> (replacing <code>spring-boot-starter-web</code>) and <code>spring-boot-starter-flyway</code> alongside <code>flyway-database-postgresql</code>.</li>
+    <li><strong>Jackson 3 package namespace:</strong> Spring Boot 4 moves Jackson 3 to <code>tools.jackson.databind.ObjectMapper</code> (used in <code>ChatService</code> and <code>AiEvalHarnessTest</code>).</li>
+    <li><strong>HTTP 422 enum rename:</strong> Spring Framework 7 prefers <code>HttpStatus.UNPROCESSABLE_CONTENT</code> instead of deprecated <code>UNPROCESSABLE_ENTITY</code>.</li>
+    <li><strong>RFC 9457 <code>ProblemDetail</code>:</strong> One <code>GlobalExceptionHandler</code> formats validation errors, <code>409</code> conflicts, <code>422</code> parse failures, and <code>429</code> rate limits (with <code>Retry-After</code> header) uniformly with correlation <code>traceId</code>.</li>
+  </ul>
+
+  <h3>2.2 Domain-Safe Money &amp; Time Modeling</h3>
+  <p>
+    Never use <code>double</code> or <code>float</code> for money. SpendSense stores amounts as
+    <code>DECIMAL(12,2) CHECK (amount &gt; 0)</code> in PostgreSQL and normalizes every input via
+    <code>MoneyUtils</code> with <code>BigDecimal</code> scale <code>2</code> and <code>RoundingMode.HALF_UP</code>.
+    All date cutoffs use <code>ZoneId.of("Asia/Kolkata")</code> so expenses logged at 00:30 IST (19:00 UTC
+    the previous day) land on the correct Indian calendar day and month.
+  </p>
+
+  <h3>2.3 Event-Driven Decoupling with Spring Application Events</h3>
+  <p>
+    Instead of creating circular dependencies between <code>auth → finance</code> or <code>expense → budget</code>,
+    SpendSense uses immutable Java 21 <code>record</code> events:
+  </p>
+  <pre><code>// auth module publishes without knowing finance exists:
+eventPublisher.publishEvent(new UserRegisteredEvent(saved.getId()));
+
+// finance module seeds 9 default Indian categories:
+@EventListener
+public void onUserRegistered(UserRegisteredEvent event) {
+    seedForUser(event.userId());
+}
+
+// ExpenseService publishes old &amp; new (categoryId, period) on update:
+eventPublisher.publishEvent(new ExpenseChangedEvent(userId, newCategoryId, newPeriod));</code></pre>
+  <p>
+    This keeps modules loosely coupled, cleanly testable in isolation with Mockito, and guarantees moving
+    an expense from Food/Jan to Transport/Feb re-evaluates <em>both</em> budgets.
+  </p>
+
+  <h3>2.4 Hardened Stateless Auth (Spring Security 7.2.1)</h3>
+  <ul>
+    <li><strong>Short-lived Access JWT (15 min):</strong> Signed with HMAC-SHA256 using an env-supplied ≥256-bit Base64 secret (<code>JwtService</code> validates secret length at startup — fail fast!). Held strictly in React memory, never <code>localStorage</code>.</li>
+    <li><strong>Rotating Refresh Cookie + Family Revocation:</strong> Stored hashed (SHA-256) in <code>refresh_tokens</code> with a shared <code>family_id</code> UUID. If a stolen, already-rotated cookie is replayed, <code>revokeFamily()</code> kills the entire session family immediately.</li>
+    <li><strong>Strict Cross-User Scoping:</strong> Every repository lookup filters by <code>user_id</code> (e.g., <code>findByIdAndUserId</code>), returning <code>404</code> rather than leaking whether another user's ID exists.</li>
+  </ul>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 3 -->
+  <h2>3. What You Learned in Spring AI 2.1.1 &amp; Prompt Engineering</h2>
+
+  <h3>3.1 Provider-Agnostic <code>ChatClient</code> Architecture</h3>
+  <p>
+    SpendSense never imports OpenAI or Ollama SDK classes directly. Both
+    <code>spring-ai-starter-model-openai</code> and <code>spring-ai-starter-model-ollama</code> live on the
+    classpath, and one property switches the active provider cleanly:
+  </p>
+  <pre><code># Prod / OpenAI (default)
+spring.ai.model.chat=openai
+spring.ai.openai.chat.options.model=gpt-4o-mini
+
+# Local free dev / Ollama (-Dspring-boot.run.profiles=local,local-ai)
+spring.ai.model.chat=ollama
+spring.ai.ollama.chat.options.model=llama3.1:8b</code></pre>
+
+  <h3>3.2 Structured Output with Domain Validation</h3>
+  <p>
+    <code>ParseExpenseService</code> asks Spring AI for a typed Java record via <code>.call().entity(RawParsedExpense.class)</code>.
+    Crucially, <strong>structured output is still untrusted external input</strong>: we validate
+    <code>amount &gt; 0</code>, date <code>≤ today + 1 day</code>, and category membership before returning
+    an <code>ExpenseDraft</code>, turning any invalid/hallucinated LLM output into a clean <code>422</code>.
+  </p>
+
+  <h3>3.3 Request-Scoped <code>@Tool</code> Calling That Survives SSE Thread Hops</h3>
+  <p>
+    This is one of the highest-leverage production lessons in Spring AI + Spring Security:
+    when streaming SSE via Reactor <code>Flux&lt;ServerSentEvent&lt;String&gt;&gt;</code>, callbacks may run on
+    worker threads where <code>SecurityContextHolder</code>'s thread-local is empty.
+  </p>
+  <pre><code>// Capture userId synchronously on the HTTP request thread:
+FinanceTools tools = new FinanceTools(userId, analyticsService, budgetService, null);
+
+// NO @Tool method exposes a userId parameter!
+@Tool(description = "Get spending details for one category in INR.")
+public CategorySpendDetail getCategorySpend(String categoryName, String period) {
+    return analyticsService.getCategorySpend(this.userId, categoryName, parseSafePeriod(period));
+}</code></pre>
+  <p>
+    Our unit test <code>FinanceToolsTest</code> explicitly clears <code>SecurityContextHolder</code> inside
+    <code>CompletableFuture.runAsync(...)</code> and uses Java Reflection to assert zero <code>@Tool</code>
+    parameters contain <code>"userid"</code>.
+  </p>
+
+  <div class="callout-warn">
+    <strong>Real-World Spring AI 2.1.1 Discovery (Deprecation Warning Caught by Compiler):</strong><br/>
+    Compiling against <code>spring-ai-bom:2.1.1</code> revealed that <code>ChatMemory</code>,
+    <code>ChatMemoryRepository</code>, <code>MessageWindowChatMemory</code>, and
+    <code>MessageChatMemoryAdvisor</code> are now marked <em>deprecated for removal</em> in favor of
+    Spring AI's newer <strong>Session Service API</strong> (<code>org.springframework.ai.session.SessionService</code>).
+    Everything runs cleanly today on 2.1.1, and knowing this migration path ahead of interviews puts you
+    far ahead of outdated tutorials.
+  </div>
+
+  <h3>3.4 Prompts as Versioned, Eval-Gated Code</h3>
+  <ul>
+    <li>Prompts live in <code>src/main/resources/prompts/*-v1.st</code>, cached by <code>PromptLoader</code>.</li>
+    <li>Every <code>AiInsight</code> row persists <code>prompt_version</code> and <code>model</code> for full auditability.</li>
+    <li><code>AiEvalHarnessTest</code> tests <strong>32 NL parse cases</strong> (including <code>2k</code>, <code>1.5k</code>, relative dates, and a prompt-injection attack!) and <strong>32 Indian-finance categorization cases</strong> with zero paid API calls in CI.</li>
+  </ul>
+
+  <h3>3.5 Resilience, Cost Control &amp; Graceful Degradation</h3>
+  <ul>
+    <li><strong>Sliding-window AI Rate Limiter:</strong> In-memory per-user <code>ArrayDeque&lt;Instant&gt;</code> enforces 10 AI calls/minute with exact <code>Retry-After</code> seconds returned in HTTP <code>429</code>.</li>
+    <li><strong>Monthly Insight Cache:</strong> Second request for the same month returns DB row with <strong>0 LLM calls</strong> and <strong>0 rate-limit tokens consumed</strong>.</li>
+    <li><strong>Non-Clobbering Regenerate:</strong> If a user explicitly regenerates an insight while the LLM is down, <code>InsightService</code> preserves the previous valid AI report instead of overwriting it with fallback text.</li>
+  </ul>
+
+  <!-- SECTION 4 -->
+  <h2>4. Interview Q&amp;A Cheat Sheet (Anchored to SpendSense AI)</h2>
+
+  <div class="qa">
+    <strong class="q">Q1. What is the difference between <code>ChatClient</code> and <code>ChatModel</code> in Spring AI?</strong>
+    <code>ChatModel</code> is the low-level provider contract (takes a <code>Prompt</code>, returns <code>ChatResponse</code>) — great for stubbing in unit tests! <code>ChatClient</code> is the fluent high-level API built on top of <code>ChatModel</code>, adding advisors (memory), structured output (<code>.entity()</code>), tool calling (<code>.tools()</code>), and streaming (<code>.stream()</code>).
+  </div>
+  <div class="qa">
+    <strong class="q">Q2. Why shouldn't an LLM calculate monthly totals or savings rates?</strong>
+    LLMs are probabilistic token predictors, not calculators — they drop rows, mis-round decimals, and hallucinate trends. In SpendSense, SQL + <code>BigDecimal</code> compute exact truth; the LLM receives compact aggregates to explain.
+  </div>
+  <div class="qa">
+    <strong class="q">Q3. How do you defend against prompt injection in a finance app?</strong>
+    Three layers: (1) delimit untrusted input inside <code>&lt;USER_INPUT&gt;</code> / <code>&lt;DATA&gt;</code> blocks with explicit system rules to treat it as data only; (2) remove <code>userId</code> from all <code>@Tool</code> parameters so injected text cannot target another user; (3) validate every structured output against domain constraints before returning it.
+  </div>
+  <div class="qa">
+    <strong class="q">Q4. When do you choose Tool Calling over RAG?</strong>
+    Use <strong>Tool Calling</strong> for exact, live, per-user structured data (like "how much did I spend on Swiggy this month?" — SQL aggregates are exact and always fresh). Use <strong>RAG</strong> (e.g. PGVector in Phase 2) for unstructured reference documents like budgeting guides or bank policy PDFs.
+  </div>
+  <div class="qa">
+    <strong class="q">Q5. How do you test AI features in CI without spending money on OpenAI calls?</strong>
+    Stub the <code>ChatModel</code> functional interface with deterministic JSON responses (as in <code>ParseExpenseServiceTest</code>, <code>InsightServiceTest</code>, and <code>AiEvalHarnessTest</code>). Verify validation, error mapping, fallbacks, delimiters, and cache behavior deterministically in CI — and run live accuracy checks locally against OpenAI or Ollama.
+  </div>
+
+  <!-- SECTION 5 -->
+  <h2>5. Verified Engineering Evidence &amp; Next-Level Roadmap</h2>
+
+  <table>
+    <thead>
+      <tr><th>Verification Check</th><th>Command</th><th>Observed Result</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Maven Dep Resolution</td><td><code>mvn -B dependency:resolve</code></td><td>PASS — Boot 4.2.1 + Spring AI 2.1.1 + Security 7.2.1</td></tr>
+      <tr><td>Backend Compilation</td><td><code>mvn -B compile</code></td><td>PASS — 81 Java source files (<code>--release 21</code>)</td></tr>
+      <tr><td>Backend Unit &amp; Eval Suite</td><td><code>mvn -B test</code></td><td>PASS — <strong>33/33</strong> tests (0 fail, 0 error)</td></tr>
+      <tr><td>NL Parse Eval (stub mode)</td><td><code>AiEvalHarnessTest</code></td><td><strong>32/32 = 100.0%</strong> (gate ≥ 90%)</td></tr>
+      <tr><td>Rules Categorizer Eval (real)</td><td><code>AiEvalHarnessTest</code></td><td><strong>31/32 = 96.9%</strong> (gate ≥ 85%)</td></tr>
+      <tr><td>Frontend Unit Tests</td><td><code>cd frontend &amp;&amp; npm test</code></td><td>PASS — <strong>4/4 files, 7/7 tests</strong></td></tr>
+      <tr><td>Frontend Prod Build</td><td><code>cd frontend &amp;&amp; npm run build</code></td><td>PASS — <code>tsc -b &amp;&amp; vite build</code> (16.52s)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Recommended Phase 2 Learning Challenges (Next Steps):</strong>
+    <ul style="margin-bottom:0;">
+      <li>Migrate <code>ChatMemory</code> to Spring AI 2.1's new <code>SessionService</code> API to clear the 2.1 deprecation warnings.</li>
+      <li>Add a live OpenAI/Ollama eval profile (<code>-Dai.eval.live=true</code>) and compare prompt v1 vs v2 accuracy side-by-side.</li>
+      <li>Add Receipt OCR using Spring AI multimodal <code>Media</code> input and PGVector RAG over personal budgeting playbooks.</li>
+      <li>Run Testcontainers PostgreSQL integration tests in GitHub Actions and deploy with Docker Compose.</li>
+    </ul>
+  </div>
+
+  <div class="footer-note">
+    SpendSense AI · Learning Guide v1.0 · Generated December 2026 · Built with Java 21 target, Spring Boot 4.2.1, Spring AI 2.1.1, React 19 &amp; React Bits.
+  </div>
+</body>
+</html>
